@@ -6,7 +6,7 @@
 
 import fs from "node:fs";
 
-const USER = "parthpawarsnap11-create";
+const USER = "parthpawar1117";
 const TOKEN = process.env.GITHUB_TOKEN;
 
 const PAPER = "#f7e7c8", P_EDGE = "#e6c78f", FLAME = "#e8451c", INK = "#16305e";
