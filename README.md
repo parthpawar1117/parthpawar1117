@@ -15,19 +15,19 @@
 <img src="./assets/work_head.svg" width="100%" alt="Selected work — systems I built. Each card links to its source." />
 
 <p align="center">
-  <a href="https://github.com/parthpawarsnap11-create"><img src="./assets/proj_eeg.svg" width="49%" alt="EEG Data Analysis — hierarchical clustering from scratch on the Bangalore EEG Epilepsy Dataset." /></a>
-  <a href="https://github.com/parthpawarsnap11-create/CampusFix"><img src="./assets/proj_campusfix.svg" width="49%" alt="CampusFix — HCI research and information architecture for hostel complaints." /></a>
+  <a href="https://github.com/parthpawar1117"><img src="./assets/proj_eeg.svg" width="49%" alt="EEG Data Analysis — hierarchical clustering from scratch on the Bangalore EEG Epilepsy Dataset." /></a>
+  <a href="https://github.com/parthpawar1117/CampusFix"><img src="./assets/proj_campusfix.svg" width="49%" alt="CampusFix — HCI research and information architecture for hostel complaints." /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/parthpawarsnap11-create"><img src="./assets/proj_totp.svg" width="49%" alt="TOTP Authenticator — command-line time-based one-time passwords with RFC 6238." /></a>
-  <a href="https://github.com/parthpawarsnap11-create/library-book-demand-prediction"><img src="./assets/proj_libraiq.svg" width="49%" alt="LibraIQ — library book demand classifier with a Streamlit dashboard." /></a>
+  <a href="https://github.com/parthpawar1117"><img src="./assets/proj_totp.svg" width="49%" alt="TOTP Authenticator — command-line time-based one-time passwords with RFC 6238." /></a>
+  <a href="https://github.com/parthpawar1117/library-book-demand-prediction"><img src="./assets/proj_libraiq.svg" width="49%" alt="LibraIQ — library book demand classifier with a Streamlit dashboard." /></a>
 </p>
 <p align="center">
   <a href="https://portfolio-chi-inky-84.vercel.app/work/advancemask"><img src="./assets/proj_advancemask.svg" width="49%" alt="AdvanceMask — protective mask with a brushless motor and filtration system; patent filed." /></a>
-  <a href="https://github.com/parthpawarsnap11-create?tab=repositories"><img src="./assets/proj_more.svg" width="49%" alt="More on GitHub — browse all repositories." /></a>
+  <a href="https://github.com/parthpawar1117?tab=repositories"><img src="./assets/proj_more.svg" width="49%" alt="More on GitHub — browse all repositories." /></a>
 </p>
 
-<a href="https://github.com/parthpawarsnap11-create?tab=repositories">
+<a href="https://github.com/parthpawar1117?tab=repositories">
   <img src="./assets/more.svg" width="100%" alt="Also built — FundNexus, Campus D2C, Website Security Auditor, Smart Study Planner, FundNexus Event, Portfolio." />
 </a>
 
