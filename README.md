@@ -15,11 +15,11 @@
 <img src="./assets/work_head.svg" width="100%" alt="Selected work — systems I built. Each card links to its source." />
 
 <p align="center">
-  <a href="https://github.com/parthpawar1117"><img src="./assets/proj_eeg.svg" width="49%" alt="EEG Data Analysis — hierarchical clustering from scratch on the Bangalore EEG Epilepsy Dataset." /></a>
+  <a href="https://github.com/parthpawar1117/eeg-agglomerative-clustering"><img src="./assets/proj_eeg.svg" width="49%" alt="EEG Data Analysis — hierarchical clustering from scratch on the Bangalore EEG Epilepsy Dataset." /></a>
   <a href="https://github.com/parthpawar1117/CampusFix"><img src="./assets/proj_campusfix.svg" width="49%" alt="CampusFix — HCI research and information architecture for hostel complaints." /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/parthpawar1117"><img src="./assets/proj_totp.svg" width="49%" alt="TOTP Authenticator — command-line time-based one-time passwords with RFC 6238." /></a>
+  <a href="https://portfolio-chi-inky-84.vercel.app/work/totp-authenticator"><img src="./assets/proj_totp.svg" width="49%" alt="TOTP Authenticator — command-line time-based one-time passwords with RFC 6238." /></a>
   <a href="https://github.com/parthpawar1117/library-book-demand-prediction"><img src="./assets/proj_libraiq.svg" width="49%" alt="LibraIQ — library book demand classifier with a Streamlit dashboard." /></a>
 </p>
 <p align="center">
