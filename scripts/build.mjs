@@ -17,7 +17,7 @@ fs.mkdirSync(out, { recursive: true });
 
 /* ------------------------------------------------------------------ CONTENT */
 const PORTFOLIO = "https://portfolio-chi-inky-84.vercel.app";
-const GITHUB = "https://github.com/parthpawarsnap11-create";
+const GITHUB = "https://github.com/parthpawar1117";
 
 const C = {
   eyebrow: ["ENGINEER", "BUILDER", "ENTREPRENEUR"],
@@ -68,7 +68,7 @@ const C = {
       name: "TOTP Authenticator",
       blurb: "A command-line project generating time-based one-time passwords with RFC 6238, inspired by familiar 2FA apps.",
       chips: ["Python", "TOTP", "RFC 6238"],
-      cta: "View on GitHub",
+      cta: "Open case study",
     },
     {
       slug: "libraiq",
@@ -86,7 +86,7 @@ const C = {
       name: "AdvanceMask",
       blurb: "A protective mask with a brushless motor and filtration system. Patent filed; 2nd internationally at Jigyasa 2022.",
       chips: ["Product design", "Engineering", "Filtration"],
-      cta: "View on GitHub",
+      cta: "Open case study",
     },
     {
       slug: "more",
