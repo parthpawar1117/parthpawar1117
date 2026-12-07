@@ -42,8 +42,8 @@
 <img src="./assets/contact.svg" width="100%" alt="Contact — let's build something meaningful. parthpawarsnap11@gmail.com, Pune, India." />
 
 <p align="center">
-  <a href="https://portfolio-chi-inky-84.vercel.app"><img src="./assets/btn_portfolio.svg" alt="Portfolio" height="52" /></a>&nbsp;
-  <a href="https://www.linkedin.com/in/parth-pawar-221a2b335/"><img src="./assets/btn_linkedin.svg" alt="LinkedIn" height="52" /></a>&nbsp;
-  <a href="https://www.instagram.com/parth__pawar_1/"><img src="./assets/btn_instagram.svg" alt="Instagram — @parth__pawar_1" height="52" /></a>&nbsp;
-  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=parthpawarsnap11@gmail.com"><img src="./assets/btn_email.svg" alt="Email — parthpawarsnap11@gmail.com" height="52" /></a>
+  <a href="https://portfolio-chi-inky-84.vercel.app"><img src="./assets/btn_portfolio.svg" alt="Portfolio" height="46" /></a>&nbsp;
+  <a href="https://www.linkedin.com/in/parth-pawar-221a2b335/"><img src="./assets/btn_linkedin.svg" alt="LinkedIn" height="46" /></a>&nbsp;
+  <a href="https://www.instagram.com/parth__pawar_1/"><img src="./assets/btn_instagram.svg" alt="Instagram — @parth__pawar_1" height="46" /></a>&nbsp;
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=parthpawarsnap11@gmail.com"><img src="./assets/btn_email.svg" alt="Email — parthpawarsnap11@gmail.com" height="46" /></a>
 </p>
