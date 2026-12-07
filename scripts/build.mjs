@@ -35,12 +35,12 @@ const C = {
   currently: [
     { role: "Co-Founder & CMO", org: "FundNexus Pvt. Ltd.", when: "2025 – now" },
     { role: "Head of Operations", org: "D2C Operations", when: "2025 – now" },
-    { role: "Inventor", org: "AdvanceMask", when: "2020 – now" },
+    { role: "Innovator", org: "AdvanceMask", when: "2020 – now" },
     { role: "Based in", org: "Pune, India", when: "" },
   ],
 
   workHead: "Systems I built.",
-  workSub: "Machine learning, HCI research, security, and engineering — each card links to its source.",
+  workSub: "Machine learning, healthcare, crypto and on-device AI — each card opens its live demo or source.",
 
   projects: [
     {
@@ -103,10 +103,10 @@ const C = {
   more: [
     { name: "FundNexus", blurb: "Startup–investor platform: 60+ startups and 30+ investors." },
     { name: "Campus D2C", blurb: "Direct-to-room delivery: 100+ orders a month, 100% fulfilment." },
-    { name: "Website Security Auditor", blurb: "A Python auditor for website security." },
-    { name: "Smart Study Planner", blurb: "A planner for students to analyse their academics." },
-    { name: "FundNexus Event", blurb: "Event site built for FundNexus." },
-    { name: "Portfolio", blurb: "A risograph portfolio built with Next.js and Motion." },
+    { name: "FeeReflex", blurb: "Uniswap v4 hook that charges arbitrage while a pool's price is stale." },
+    { name: "CyberSentinel", blurb: "Passive website security auditor with a posture index." },
+    { name: "EEG clustering", blurb: "From-scratch agglomerative clustering, 100% match with scikit-learn." },
+    { name: "Portfolio", blurb: "parth.fit(): a live ML console where every project diagram runs." },
   ],
 
   stackHead: "The toolkit.",
