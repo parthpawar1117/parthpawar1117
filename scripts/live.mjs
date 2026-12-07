@@ -9,9 +9,11 @@ import fs from "node:fs";
 const USER = "parthpawar1117";
 const TOKEN = process.env.GITHUB_TOKEN;
 
-const PAPER = "#f7e7c8", P_EDGE = "#e6c78f", FLAME = "#e8451c", INK = "#16305e";
-const INK_D = "#0d2148", INK_S = "#45568a", INK_F = "#8794b4";
-const LANG = [FLAME, INK, "#c8390f", INK_S, "#f5411a"];
+/* parth.fit() console tokens; names kept so the layout code below is unchanged. */
+const PAPER = "#06080c", P_EDGE = "#273244", FLAME = "#ff5a1f", INK = "#a7aebb";
+const INK_D = "#ebe7de", INK_S = "#a7aebb", INK_F = "#677180";
+const LINE = "#1b2330", GREEN = "#3dff9a";
+const LANG = [FLAME, "#39d5ff", GREEN, "#ffc53d", "#4d7cff"];
 const MONO = "font-family=\"'SFMono-Regular','SF Mono',Menlo,Consolas,'Liberation Mono',monospace\"";
 
 const headers = { "User-Agent": "profile-readme", Accept: "application/vnd.github+json", ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}) };
@@ -31,20 +33,21 @@ async function graphql(query, variables) {
 }
 
 function frame(w, h, inner) {
+  const k = 16;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
 <defs>
-<radialGradient id="fl" cx="92%" cy="8%" r="70%"><stop offset="0%" stop-color="${FLAME}" stop-opacity="0.16"/><stop offset="60%" stop-color="${FLAME}" stop-opacity="0"/></radialGradient>
-<radialGradient id="in" cx="4%" cy="96%" r="72%"><stop offset="0%" stop-color="${INK}" stop-opacity="0.12"/><stop offset="64%" stop-color="${INK}" stop-opacity="0"/></radialGradient>
-<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="n"/><feColorMatrix in="n" type="saturate" values="0"/></filter>
+<radialGradient id="fl" cx="92%" cy="0%" r="65%"><stop offset="0%" stop-color="${FLAME}" stop-opacity="0.13"/><stop offset="60%" stop-color="${FLAME}" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="${LINE}" stroke-opacity="0.55"/></pattern>
 </defs>
-<rect width="${w}" height="${h}" fill="${PAPER}"/><rect width="${w}" height="${h}" fill="url(#fl)"/><rect width="${w}" height="${h}" fill="url(#in)"/>
-<rect width="${w}" height="${h}" filter="url(#gr)" opacity="0.22" style="mix-blend-mode:multiply"/>
-<rect x="0.75" y="0.75" width="${w - 1.5}" height="${h - 1.5}" fill="none" stroke="${INK}" stroke-opacity="0.14" stroke-width="1.5"/>
+<rect width="${w}" height="${h}" fill="${PAPER}"/><rect width="${w}" height="${h}" fill="url(#grid)"/><rect width="${w}" height="${h}" fill="url(#fl)"/>
+<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" fill="none" stroke="${P_EDGE}"/>
+<path d="M1.5 ${k} V1.5 H${k} M${w - k} 1.5 H${w - 1.5} V${k} M${w - 1.5} ${h - k} V${h - 1.5} H${w - k} M${k} ${h - 1.5} H1.5 V${h - k}" fill="none" stroke="${FLAME}" stroke-width="2"/>
 <g ${MONO}>${inner}</g>
 </svg>`;
 }
 
-const snow = `<g transform="translate(28,30) scale(0.72)" fill="none" stroke="${FLAME}" stroke-width="1.7" stroke-linecap="round"><path d="M12 2.5 L12 21.5 M3.77 7.25 L20.23 16.75 M20.23 7.25 L3.77 16.75 M12 2.5 l-1.9 2 M12 2.5 l1.9 2 M12 21.5 l-1.9 -2 M12 21.5 l1.9 -2 M20.23 7.25 l-2.7 -0.3 M20.23 7.25 l-0.3 2.7 M3.77 16.75 l2.7 0.3 M3.77 16.75 l0.3 -2.7 M3.77 7.25 l2.7 -0.3 M3.77 7.25 l0.3 2.7 M20.23 16.75 l-2.7 0.3 M20.23 16.75 l-0.3 -2.7"/></g>`;
+/* A green "live" dot where the old risograph snowflake sat. */
+const snow = `<circle cx="36" cy="38" r="4.5" fill="${GREEN}"/>`;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 async function stats() {
