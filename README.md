@@ -1,6 +1,7 @@
 <!--
   Parth Pawar — GitHub profile.
-  A risograph print poster. The portfolio itself is https://portfolio-chi-inky-84.vercel.app. Every panel in ./assets
+  Styled as the parth.fit() dark ML console, to match the portfolio at
+  https://portfolio-chi-inky-84.vercel.app. Every panel in ./assets
   is a self-contained SVG with the fonts baked to vector paths, so it renders
   the same everywhere. Edit scripts/build.mjs and run `npm run build`.
   stats.svg / streak.svg are live, refreshed by .github/workflows/live.yml.
