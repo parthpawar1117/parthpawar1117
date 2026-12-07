@@ -20,14 +20,14 @@ const PORTFOLIO = "https://portfolio-chi-inky-84.vercel.app";
 const GITHUB = "https://github.com/parthpawar1117";
 
 const C = {
-  eyebrow: ["ENGINEER", "BUILDER", "ENTREPRENEUR"],
+  eyebrow: ["ENGINEER", "BUILDER", "FOUNDER"],
   first: "Parth",
   last: "Pawar",
   tagline:
     "I build intelligent products and turn ideas into impact — machine learning, practical products, and technology that solves real problems.",
   role: "AI/ML engineering student",
 
-  aboutHead: "I turn ideas into impact.",
+  aboutHead: "I turn ideas|into impact.",
   about: [
     "I like understanding the problem before reaching for a tool. Then I build, test, learn from what breaks, and keep improving — across machine learning, HCI research, and engineering.",
     "I co-founded FundNexus, run operations for a campus D2C venture, and invented AdvanceMask, which represented India at Jigyasa 2022.",
@@ -39,12 +39,14 @@ const C = {
     { role: "Based in", org: "Pune, India", when: "" },
   ],
 
-  workHead: "Systems I built.",
+  workHead: "Systems I built.|Each one runs.",
   workSub: "Machine learning, healthcare, crypto and on-device AI — each card opens its live demo or source.",
 
   projects: [
     {
       slug: "redlist",
+      status: "live",
+      metric: ["OUT-OF-SAMPLE AUC", "0.748"],
       kind: "MACHINE LEARNING · RISK MODEL",
       year: "2026",
       name: "The Crypto Red List",
@@ -54,6 +56,8 @@ const C = {
     },
     {
       slug: "voicelens",
+      status: "shipped",
+      metric: ["VOICE NOTE TO TEXT", "0.17–0.25 s"],
       kind: "SMART GLASSES · SPEECH",
       year: "2026",
       name: "VoiceLens",
@@ -63,6 +67,8 @@ const C = {
     },
     {
       slug: "wardpulse",
+      status: "live",
+      metric: ["EARLY WARNING", "18.5 min"],
       kind: "HEALTHCARE · SIGNAL PROCESSING",
       year: "2026",
       name: "WardPulse",
@@ -72,6 +78,8 @@ const C = {
     },
     {
       slug: "quantumvault",
+      status: "live",
+      metric: ["ATTACKS REJECTED", "5 / 5"],
       kind: "POST-QUANTUM CRYPTO",
       year: "2026",
       name: "QuantumVault",
@@ -81,6 +89,8 @@ const C = {
     },
     {
       slug: "featherweight",
+      status: "shipped",
+      metric: ["VS STOCK, 5 SEEDS", "+32.6 pts"],
       kind: "LOCAL LLMS · DATA CLEANING",
       year: "2026",
       name: "Featherweight Locks",
@@ -90,6 +100,8 @@ const C = {
     },
     {
       slug: "bagmove",
+      status: "live",
+      metric: ["TESTS", "91"],
       kind: "FINTECH · DATA · MCP",
       year: "2026",
       name: "Why Did My Bag Move?",
@@ -99,7 +111,7 @@ const C = {
     },
   ],
 
-  moreHead: "Ventures & experiments.",
+  moreHead: "Ventures &|experiments.",
   more: [
     { name: "FundNexus", blurb: "Startup–investor platform: 60+ startups and 30+ investors." },
     { name: "Campus D2C", blurb: "Direct-to-room delivery: 100+ orders a month, 100% fulfilment." },
@@ -109,7 +121,7 @@ const C = {
     { name: "Portfolio", blurb: "parth.fit(): a live ML console where every project diagram runs." },
   ],
 
-  stackHead: "The toolkit.",
+  stackHead: "The toolkit.|Weighted by use.",
   stackSub: "Skills grow through practice — here's what I've been learning and applying.",
   stack: [
     { group: "Programming & data", note: "working with information", items: ["Python", "Pandas", "NumPy", "Data analysis"] },
@@ -118,7 +130,7 @@ const C = {
     { group: "Product & UX", note: "learning from people", items: ["User research", "Information architecture", "Usability testing", "Product research"] },
   ],
 
-  contactHead: "Let's build something meaningful.",
+  contactHead: "Let's build|something meaningful.",
   contactSub: "Always up for thoughtful projects, new ideas, and conversations about what's next.",
   email: "parthpawarsnap11@gmail.com",
   location: "Pune, India",
@@ -132,27 +144,31 @@ const C = {
 };
 
 /* ------------------------------------------------------------------ PALETTE */
-const PAPER = "#f7e7c8";
-const P_EDGE = "#e6c78f";
-const CHIP = "#f3d9a4";
-const FLAME = "#e8451c";
-const INK = "#16305e";
-const INK_D = "#0d2148";
-const INK_S = "#45568a";
-const INK_F = "#8794b4";
+/* parth.fit() dark ML-console tokens (lib/palette.ts in the portfolio). */
+const BG = "#06080c";
+const PANEL = "#0b0f16";
+const LINE = "#1b2330";
+const LINE2 = "#273244";
+const TEXT = "#ebe7de";
+const TEXT2 = "#a7aebb";
+const MUTE = "#677180";
+const SIGNAL = "#ff5a1f";
+const CYAN = "#39d5ff";
+const GREEN = "#3dff9a";
+const CLUSTER = [CYAN, SIGNAL, GREEN]; // ENGINEER · BUILDER · FOUNDER, as in the hero dendrogram
 
 /* -------------------------------------------------------------------- FONTS */
 const toAB = (f) => { const b = fs.readFileSync(path.join(here, "fonts", f)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
 const load = (f) => opentype.parse(toAB(f));
 const F = {
-  d700: load("bricolage-grotesque-latin-700-normal.woff"),
-  d800: load("bricolage-grotesque-latin-800-normal.woff"),
-  s400: load("Geist-Regular.ttf"),
-  s500: load("Geist-Medium.ttf"),
-  s600: load("Geist-SemiBold.ttf"),
-  m400: load("GeistMono-Regular.ttf"),
-  m500: load("GeistMono-Medium.ttf"),
-  m600: load("GeistMono-SemiBold.ttf"),
+  serif: load("instrument-serif-latin-400-normal.woff"),
+  serifI: load("instrument-serif-latin-400-italic.woff"),
+  s400: load("inter-tight-latin-400-normal.woff"),
+  s500: load("inter-tight-latin-500-normal.woff"),
+  s600: load("inter-tight-latin-600-normal.woff"),
+  m400: load("jetbrains-mono-latin-400-normal.woff"),
+  m500: load("jetbrains-mono-latin-500-normal.woff"),
+  m700: load("jetbrains-mono-latin-700-normal.woff"),
 };
 
 function width(s, f, size, ls = 0) {
@@ -160,7 +176,7 @@ function width(s, f, size, ls = 0) {
 }
 
 /* Text → one <path>. anchor: start | middle | end. */
-function T(s, f, size, x, y, { fill = INK, ls = 0, anchor = "start", opacity } = {}) {
+function T(s, f, size, x, y, { fill = TEXT, ls = 0, anchor = "start", opacity } = {}) {
   const w = width(s, f, size, ls);
   let cx = anchor === "middle" ? x - w / 2 : anchor === "end" ? x - w : x;
   let d = "";
@@ -195,18 +211,19 @@ function para(s, f, size, x, y, maxW, lh, opts) {
 
 /* ------------------------------------------------------------- PRIMITIVES */
 let uid = 0;
-function bg(w, h, { flame = [88, 6], ink = [6, 96], halftone = null, border = false } = {}) {
+/* A console panel: near-black ground, a faint 40 px grid, scanlines, one soft
+   signal glow, a hairline border and orange corner brackets. */
+function bg(w, h, { glow = [88, 0], brackets = true } = {}) {
   const id = `p${uid++}`;
+  const k = 16; // bracket arm
+  const br = brackets
+    ? `<path d="M1.5 ${k} V1.5 H${k} M${w - k} 1.5 H${w - 1.5} V${k} M${w - 1.5} ${h - k} V${h - 1.5} H${w - k} M${k} ${h - 1.5} H1.5 V${h - k}" fill="none" stroke="${SIGNAL}" stroke-width="2"/>`
+    : "";
   return {
-    defs: `<radialGradient id="f${id}" cx="${flame[0]}%" cy="${flame[1]}%" r="62%"><stop offset="0%" stop-color="${FLAME}" stop-opacity="0.20"/><stop offset="62%" stop-color="${FLAME}" stop-opacity="0"/></radialGradient>
-<radialGradient id="i${id}" cx="${ink[0]}%" cy="${ink[1]}%" r="70%"><stop offset="0%" stop-color="${INK}" stop-opacity="0.16"/><stop offset="66%" stop-color="${INK}" stop-opacity="0"/></radialGradient>
-<filter id="g${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="n"/><feColorMatrix in="n" type="saturate" values="0"/></filter>
-<pattern id="h${id}" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.9" fill="${FLAME}"/></pattern>`,
-    body: `<rect width="${w}" height="${h}" fill="${PAPER}"/><rect width="${w}" height="${h}" fill="url(#f${id})"/><rect width="${w}" height="${h}" fill="url(#i${id})"/>${
-      halftone ? `<rect x="${halftone[0]}" y="${halftone[1]}" width="${halftone[2]}" height="${halftone[3]}" fill="url(#h${id})" opacity="0.5"/>` : ""
-    }<rect width="${w}" height="${h}" filter="url(#g${id})" opacity="0.225" style="mix-blend-mode:multiply"/>${
-      border ? `<rect x="0.75" y="0.75" width="${w - 1.5}" height="${h - 1.5}" fill="none" stroke="${INK}" stroke-opacity="0.14" stroke-width="1.5"/>` : ""
-    }`,
+    defs: `<radialGradient id="g${id}" cx="${glow[0]}%" cy="${glow[1]}%" r="65%"><stop offset="0%" stop-color="${SIGNAL}" stop-opacity="0.13"/><stop offset="60%" stop-color="${SIGNAL}" stop-opacity="0"/></radialGradient>
+<pattern id="d${id}" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="${LINE}" stroke-width="1" stroke-opacity="0.55"/></pattern>
+<pattern id="s${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" fill-opacity="0.018"/></pattern>`,
+    body: `<rect width="${w}" height="${h}" fill="${BG}"/><rect width="${w}" height="${h}" fill="url(#d${id})"/><rect width="${w}" height="${h}" fill="url(#g${id})"/><rect width="${w}" height="${h}" fill="url(#s${id})"/><rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" fill="none" stroke="${LINE2}"/>${br}`,
   };
 }
 
@@ -216,21 +233,25 @@ function svg(w, h, defs, body, label) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}"><defs>${defs}</defs>${body}</svg>`;
 }
 
-function snowflake(x, y, size, color = FLAME, sw = 1.7) {
-  const s = size / 24;
-  return `<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round"><path d="M12 2.5 L12 21.5 M3.77 7.25 L20.23 16.75 M20.23 7.25 L3.77 16.75 M12 2.5 l-1.9 2 M12 2.5 l1.9 2 M12 21.5 l-1.9 -2 M12 21.5 l1.9 -2 M20.23 7.25 l-2.7 -0.3 M20.23 7.25 l-0.3 2.7 M3.77 16.75 l2.7 0.3 M3.77 16.75 l0.3 -2.7 M3.77 7.25 l2.7 -0.3 M3.77 7.25 l0.3 2.7 M20.23 16.75 l-2.7 0.3 M20.23 16.75 l-0.3 -2.7"/></g>`;
-}
-
-/* "01  /  ABOUT" section label */
+/* "fig. 1 — about", the portfolio's figure caption */
 function kicker(n, label, x, y) {
-  return T(n, F.m600, 13, x, y, { fill: FLAME, ls: 2 }) + T("/", F.m400, 13, x + 38, y, { fill: INK_F }) + T(label, F.m400, 13, x + 65, y, { fill: INK_F, ls: 2.4 });
+  const a = `fig. ${n}`;
+  return T(a, F.m700, 13, x, y, { fill: SIGNAL }) + T(` — ${label}`, F.m400, 13, x + width(a, F.m700, 13), y, { fill: MUTE });
 }
 
-function chip(label, x, y, { h = 26, size = 12.5, fill = CHIP, stroke = P_EDGE } = {}) {
-  const w = width(label, F.m400, size) + 26;
+/* Serif headline with an optional italic tail in signal orange, like the portfolio's h2 <em>. */
+function headline(head, x, y, size = 46) {
+  const [a, b] = head.includes("|") ? head.split("|") : [head, ""];
+  let s = T(a, F.serif, size, x, y, { fill: TEXT });
+  if (b) s += T(b, F.serifI, size, x + width(a, F.serif, size) + size * 0.22, y, { fill: SIGNAL });
+  return s;
+}
+
+function chip(label, x, y, { h = 26, size = 12, stroke = LINE2, color = TEXT2 } = {}) {
+  const w = width(label, F.m400, size) + 22;
   return {
     w,
-    svg: `<rect x="${x}" y="${y}" width="${w.toFixed(1)}" height="${h}" rx="${h / 2}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>` + T(label, F.m400, size, x + 13, y + h / 2 + size * 0.36, { fill: INK }),
+    svg: `<rect x="${x}" y="${y}" width="${w.toFixed(1)}" height="${h}" rx="2" fill="${PANEL}" stroke="${stroke}" stroke-width="1"/>` + T(label, F.m400, size, x + 11, y + h / 2 + size * 0.36, { fill: color }),
   };
 }
 
@@ -246,8 +267,20 @@ function chipRow(items, x, y, maxW, opts = {}) {
   return { svg: s, h: cy - y + rowH };
 }
 
+/* ↗ the portfolio's link arrow */
 function arrow(x, y, color) {
-  return `<path d="M${x} ${y} h11 M${x + 6} ${y - 5} l5 5 l-5 5" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<path d="M${x} ${y} l8 -8 M${x + 2} ${y - 8} h6 v6" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="square"/>`;
+}
+
+function statusPill(status, x, y) {
+  const live = status === "live";
+  const c = live ? GREEN : CYAN;
+  const label = status.toUpperCase();
+  const w = width(label, F.m700, 11, 1.2) + 30;
+  return {
+    w,
+    svg: `<rect x="${x}" y="${y}" width="${w.toFixed(1)}" height="22" rx="2" fill="${c}" fill-opacity="0.08" stroke="${c}" stroke-opacity="0.45"/><circle cx="${x + 11}" cy="${y + 11}" r="3" fill="${c}"/>` + T(label, F.m700, 11, x + 19, y + 15, { fill: c, ls: 1.2 }),
+  };
 }
 
 function write(name, content) {
@@ -256,6 +289,8 @@ function write(name, content) {
 }
 
 /* ------------------------------------------------------------------- HERO */
+/* The same halftone portrait as the portfolio hero: 5 px cells sampled from
+   portrait.png (the portfolio's hero-portrait.png), paper keyed out, inks kept. */
 async function portraitRects(x0, y0, w, h, cell = 5) {
   const src = path.join(here, "portrait.png");
   const meta = await sharp(src).metadata();
@@ -281,108 +316,125 @@ async function portraitRects(x0, y0, w, h, cell = 5) {
       const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
       const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
       const sat = mx === 0 ? 0 : (mx - mn) / mx;
-      if (lum > 185 && sat < 0.45) continue; // cream paper keyed out
-      // a light, deterministic dropout keeps the grain feel of the site
-      if ((((x * 73856093) ^ (y * 19349663)) >>> 0) % 100 < 6) continue;
+      if (lum > 185 && sat < 0.45) continue; // paper keyed out
+      if ((((x * 73856093) ^ (y * 19349663)) >>> 0) % 100 < 6) continue; // deterministic grain dropout
       const hex = "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
       s += `<rect x="${(left + x + 0.4).toFixed(1)}" y="${(y0 + y + 0.4).toFixed(1)}" width="4.1" height="4.1" fill="${hex}"/>`;
     }
   }
-  return s;
+  return { svg: s, left, width: W };
 }
 
 async function hero() {
-  const w = 1200, h = 470;
-  const b = bg(w, h, { flame: [88, 6], ink: [6, 96], halftone: [1050, 320, 150, 150] });
+  const w = 1200, h = 500;
+  const b = bg(w, h, { glow: [92, 10] });
   let s = b.body;
-  s += await portraitRects(800, 0, 400, h);
-  // eyebrow
-  s += snowflake(76, 66, 24);
-  let ex = 110;
+  // HUD strip
+  s += `<line x1="0" y1="44" x2="${w}" y2="44" stroke="${LINE2}"/>`;
+  s += T("parth.fit()", F.m700, 13, 28, 28, { fill: TEXT });
+  s += `<circle cx="146" cy="24" r="4" fill="${GREEN}"/>` + T("training", F.m400, 12, 156, 28, { fill: GREEN });
+  s += T(`${GITHUB.replace("https://", "")}`, F.m400, 12, w - 28, 28, { fill: MUTE, anchor: "end" });
+  // portrait, with a detection box like the portfolio's exploded view
+  const p = await portraitRects(760, 46, 440, h - 46);
+  s += p.svg;
+  const bx = Math.max(p.left + 70, 800), by = 96, bw = 250, bh = 250;
+  s += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="none" stroke="${SIGNAL}" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  s += `<rect x="${bx}" y="${by - 20}" width="${width("subject: parth_pawar", F.m500, 11) + 14}" height="20" fill="${SIGNAL}"/>` + T("subject: parth_pawar", F.m500, 11, bx + 7, by - 6, { fill: BG });
+  // cluster labels
+  s += kicker(1, "agglomerative clustering, run on me", 72, 98);
+  let ex = 72;
   C.eyebrow.forEach((word, i) => {
-    s += T(word, F.m500, 15, ex, 86, { fill: FLAME, ls: 3 });
-    ex += width(word, F.m500, 15, 3) + 12;
-    if (i < C.eyebrow.length - 1) { s += `<circle cx="${ex}" cy="81" r="2.4" fill="${FLAME}"/>`; ex += 14; }
+    s += `<rect x="${ex}" y="${118}" width="10" height="10" fill="${CLUSTER[i % 3]}"/>`;
+    s += T(word, F.m700, 13, ex + 18, 128, { fill: CLUSTER[i % 3], ls: 2 });
+    ex += 18 + width(word, F.m700, 13, 2) + 26;
   });
-  // name, with a riso misregistration echo
-  const size = 112;
-  s += T(C.first, F.d800, size, 79, 229, { fill: FLAME, opacity: 0.35 });
-  s += T(C.first, F.d800, size, 74, 224, { fill: INK_D });
-  s += T(C.last, F.d800, size, 79, 329, { fill: INK, opacity: 0.22 });
-  s += T(C.last, F.d800, size, 74, 324, { fill: FLAME });
-  // tagline + role
-  s += para(C.tagline, F.s400, 19, 74, 376, 640, 29, { fill: INK_S }).svg;
-  s += `<rect x="74" y="439" width="52" height="4" rx="2" fill="${FLAME}"/>`;
-  s += T(C.role, F.s500, 16, 142, 447, { fill: INK_D });
+  // name
+  s += T(C.first, F.serif, 118, 66, 250, { fill: TEXT });
+  s += T(C.last, F.serifI, 118, 66, 350, { fill: SIGNAL });
+  // tagline + role as a console line
+  s += para(C.tagline, F.s400, 18.5, 72, 398, 640, 28, { fill: TEXT2 }).svg;
+  s += T(">", F.m700, 14, 72, 470, { fill: SIGNAL }) + T(`status: ${C.role} · ${C.location}`, F.m400, 14, 92, 470, { fill: TEXT });
   write("hero", svg(w, h, b.defs, s, `${C.first} ${C.last} — ${C.role}. ${C.tagline}`));
 }
 
 /* ------------------------------------------------------------------ ABOUT */
 function about() {
   const w = 1200, h = 344;
-  const b = bg(w, h, { flame: [96, 4], ink: [4, 100] });
+  const b = bg(w, h, { glow: [100, 0] });
   let s = b.body;
-  s += kicker("01", "ABOUT", 74, 68);
-  s += T(C.aboutHead, F.d700, 40, 72, 122, { fill: INK_D });
-  let y = 163;
+  s += kicker(2, "about", 72, 64);
+  s += headline(C.aboutHead, 72, 122, 44);
+  let y = 166;
   for (const p of C.about) {
-    const r = para(p, F.s400, 16.5, 74, y, 660, 25, { fill: INK_S });
-    s += r.svg; y += r.h + 16;
+    const r = para(p, F.s400, 16.5, 74, y, 640, 25, { fill: TEXT2 });
+    s += r.svg; y += r.h + 14;
   }
-  // currently
-  s += `<line x1="778" y1="60" x2="778" y2="292" stroke="${INK}" stroke-opacity="0.15" stroke-width="1.5"/>`;
-  s += T("CURRENTLY", F.m500, 12.5, 812, 70, { fill: FLAME, ls: 3 });
+  // currently, as the portfolio's live `ps` table
+  const x = 776;
+  s += `<rect x="${x - 20}" y="46" width="${w - x - 26}" height="${h - 86}" fill="${PANEL}" stroke="${LINE2}"/>`;
+  s += T("$ ps -ef | grep parth", F.m500, 12.5, x, 74, { fill: GREEN });
+  s += T("PID", F.m500, 11, x, 102, { fill: MUTE }) + T("ROLE", F.m500, 11, x + 52, 102, { fill: MUTE }) + T("SINCE", F.m500, 11, w - 60, 102, { fill: MUTE, anchor: "end" });
+  s += `<line x1="${x}" y1="112" x2="${w - 60}" y2="112" stroke="${LINE2}"/>`;
   C.currently.forEach((c, i) => {
-    const cy = 108 + i * 58;
-    s += T(c.role, F.s600, 16, 812, cy, { fill: INK_D });
-    s += T(c.org, F.s400, 14.5, 812, cy + 22, { fill: INK_S });
-    if (c.when) s += T(c.when, F.m400, 12, 1142, cy, { fill: INK_F, anchor: "end" });
+    const cy = 140 + i * 44;
+    s += T(String(1001 + i), F.m400, 12, x, cy, { fill: SIGNAL });
+    s += T(c.role, F.s600, 15, x + 52, cy, { fill: TEXT });
+    s += T(c.org, F.s400, 13, x + 52, cy + 18, { fill: TEXT2 });
+    if (c.when) s += T(c.when, F.m400, 11.5, w - 60, cy, { fill: MUTE, anchor: "end" });
   });
-  write("about", svg(w, h, b.defs, s, `About — ${C.aboutHead} ${C.about.join(" ")}`));
+  write("about", svg(w, h, b.defs, s, `About — ${C.aboutHead.replace("|", " ")} ${C.about.join(" ")}`));
 }
 
 /* --------------------------------------------------------------- SECTIONS */
-function sectionHead(name, n, label, head, sub, h = 158) {
+function sectionHead(name, n, label, head, sub, h = 168) {
   const w = 1200;
-  const b = bg(w, h, { flame: [86, 0], ink: [2, 100] });
+  const b = bg(w, h, { glow: [96, 0] });
   let s = b.body;
-  s += kicker(n, label, 74, 62);
-  s += T(head, F.d700, 40, 72, 112, { fill: INK_D });
-  s += T(sub, F.s400, 16, 74, 141, { fill: INK_S });
-  s += snowflake(1078, 54, 34, FLAME, 1.8);
-  write(name, svg(w, h, b.defs, s, `${head} ${sub}`));
+  s += kicker(n, label, 72, 60);
+  s += headline(head, 72, 114, 46);
+  s += T(sub, F.s400, 16, 74, 146, { fill: TEXT2 });
+  write(name, svg(w, h, b.defs, s, `${head.replace("|", " ")} ${sub}`));
 }
 
 /* ---------------------------------------------------------------- CARDS */
 function card(p, i) {
-  const w = 592, h = 298;
-  const corners = [[4, 4], [92, 6], [8, 96], [94, 92]];
-  const b = bg(w, h, { flame: corners[i % 4], ink: corners[(i + 2) % 4], border: true });
+  const w = 592, h = 312;
+  const b = bg(w, h, { glow: [i % 2 ? 100 : 0, 0] });
   let s = b.body;
-  s += `<rect x="${w - 96}" y="0" width="96" height="7" fill="${i % 2 ? FLAME : INK}"/>`;
-  s += T(p.kind, F.m500, 12.5, 34, 52, { fill: FLAME, ls: 2.2 });
-  if (p.year) s += T(p.year, F.m400, 12.5, w - 34, 52, { fill: INK_F, anchor: "end" });
-  s += T(p.name, F.d700, 34, 33, 98, { fill: INK_D });
-  s += para(p.blurb, F.s400, 15.5, 34, 133, w - 76, 23.5, { fill: INK_S }).svg;
-  s += chipRow(p.chips, 34, 196, w - 68).svg;
-  s += T(p.cta, F.s500, 15.5, 34, 271, { fill: INK_D });
-  s += arrow(34 + width(p.cta, F.s500, 15.5) + 12, 266, i % 2 ? FLAME : INK_D);
-  write(`proj_${p.slug}`, svg(w, h, b.defs, s, `${p.name} — ${p.kind.toLowerCase()}. ${p.blurb}`));
+  // header row: run id, status, kind, year
+  s += T(`r-${String(i + 1).padStart(2, "0")}`, F.m700, 13, 30, 44, { fill: SIGNAL });
+  const pill = statusPill(p.status, 78, 29);
+  s += pill.svg;
+  s += T(p.kind, F.m400, 11.5, 78 + pill.w + 12, 44, { fill: MUTE, ls: 1 });
+  if (p.year) s += T(p.year, F.m400, 12, w - 30, 44, { fill: MUTE, anchor: "end" });
+  s += `<line x1="30" y1="60" x2="${w - 30}" y2="60" stroke="${LINE2}"/>`;
+  s += T(p.name, F.serif, 40, 29, 108, { fill: TEXT });
+  s += para(p.blurb, F.s400, 15.5, 30, 142, w - 64, 23, { fill: TEXT2 }).svg;
+  s += T(p.metric[0], F.m400, 11, 30, 212, { fill: MUTE, ls: 0.6 }) + T(p.metric[1], F.m700, 16, 30, 233, { fill: TEXT });
+  s += chipRow(p.chips, 240, 214, w - 270, { h: 24, size: 11.5 }).svg;
+  // CTA: filled for a live demo, outlined for source
+  const live = p.cta.toLowerCase().includes("demo");
+  const label = p.cta.toLowerCase();
+  const bw = width(label, F.m700, 13) + 46;
+  s += live
+    ? `<rect x="30" y="${h - 56}" width="${bw}" height="34" fill="${SIGNAL}"/>` + T(label, F.m700, 13, 46, h - 34, { fill: BG }) + arrow(46 + width(label, F.m700, 13) + 8, h - 33, BG)
+    : `<rect x="30.5" y="${h - 55.5}" width="${bw}" height="33" fill="none" stroke="${LINE2}"/>` + T(label, F.m700, 13, 46, h - 34, { fill: TEXT }) + arrow(46 + width(label, F.m700, 13) + 8, h - 33, TEXT);
+  write(`proj_${p.slug}`, svg(w, h, b.defs, s, `${p.name} — ${p.kind.toLowerCase()}. ${p.blurb} ${p.metric[0]}: ${p.metric[1]}.`));
 }
 
 /* --------------------------------------------------------------- ALSO BUILT */
 function more() {
-  const w = 1200, h = 300;
-  const b = bg(w, h, { flame: [96, 100], ink: [2, 100] });
+  const w = 1200, h = 312;
+  const b = bg(w, h, { glow: [100, 100] });
   let s = b.body;
-  s += kicker("03", "ALSO BUILT", 74, 60);
-  s += T(C.moreHead, F.d700, 40, 72, 106, { fill: INK_D });
+  s += kicker(4, "also in production", 72, 60);
+  s += headline(C.moreHead, 72, 112, 44);
   C.more.forEach((m, i) => {
     const col = i % 2, row = Math.floor(i / 2);
-    const x = col ? 620 : 74, y = 150 + row * 50;
-    s += `<circle cx="${x + 4}" cy="${y - 5}" r="3.4" fill="${FLAME}"/>`;
-    s += T(m.name, F.s600, 16.5, x + 18, y, { fill: INK_D });
-    s += T(m.blurb, F.s400, 14, x + 18, y + 21, { fill: INK_S });
+    const x = col ? 620 : 74, y = 162 + row * 50;
+    s += T("›", F.m700, 16, x, y, { fill: SIGNAL });
+    s += T(m.name, F.s600, 16.5, x + 20, y, { fill: TEXT });
+    s += T(m.blurb, F.s400, 14, x + 20, y + 21, { fill: TEXT2 });
   });
   write("more", svg(w, h, b.defs, s, `Also built — ${C.more.map((m) => m.name).join(", ")}.`));
 }
@@ -391,65 +443,65 @@ function more() {
 function stack() {
   const w = 1200;
   const colW = 500;
-  // lay out first to know the height
   const cols = [[], []];
   C.stack.forEach((g, i) => cols[i % 2].push(g));
   const parts = [];
   let maxY = 0;
   cols.forEach((groups, ci) => {
     const x = ci ? 630 : 74;
-    let y = 196;
+    let y = 198;
     for (const g of groups) {
-      let p = T(g.group, F.s600, 19, x, y, { fill: INK_D });
-      p += T(g.note, F.m400, 12.5, x, y + 22, { fill: FLAME, ls: 0.6 });
-      const row = chipRow(g.items, x, y + 38, colW, { h: 28, size: 13, fill: "none", stroke: P_EDGE });
+      let p = T(g.group, F.s600, 18, x, y, { fill: TEXT });
+      p += T(`# ${g.note}`, F.m400, 12, x, y + 21, { fill: MUTE });
+      const row = chipRow(g.items, x, y + 36, colW, { h: 26, size: 12 });
       p += row.svg;
       parts.push(p);
-      y += 38 + row.h + 30;
+      y += 36 + row.h + 28;
     }
     maxY = Math.max(maxY, y);
   });
   const h = Math.round(maxY);
-  const b = bg(w, h, { flame: [90, 0], ink: [0, 100], halftone: [1050, 44, 108, 108] });
+  const b = bg(w, h, { glow: [96, 0] });
   let s = b.body;
-  s += kicker("04", "STACK", 74, 62);
-  s += T(C.stackHead, F.d700, 40, 72, 112, { fill: INK_D });
-  s += T(C.stackSub, F.s400, 16, 74, 141, { fill: INK_S });
+  s += kicker(5, "feature importance", 72, 60);
+  s += headline(C.stackHead, 72, 114, 46);
+  s += T(C.stackSub, F.s400, 16, 74, 146, { fill: TEXT2 });
   s += parts.join("");
   write("stack", svg(w, h, b.defs, s, `Stack — ${C.stack.map((g) => `${g.group}: ${g.items.join(", ")}`).join("; ")}.`));
 }
 
 /* ------------------------------------------------------------------ CONTACT */
+/* The portfolio's inference terminal: contact as model.predict(). */
 function contact() {
-  const w = 1200, h = 272;
-  const b = bg(w, h, { flame: [8, 0], ink: [2, 100] });
+  const w = 1200, h = 290;
+  const b = bg(w, h, { glow: [0, 100] });
   let s = b.body;
-  s += kicker("05", "CONTACT", 74, 62);
-  s += T(C.contactHead, F.d700, 40, 72, 118, { fill: INK_D });
-  s += T(C.contactSub, F.s400, 16, 74, 157, { fill: INK_S });
-  s += T(C.email, F.s600, 24, 74, 210, { fill: FLAME });
-  s += T(C.location, F.m400, 13, 74, 240, { fill: INK_F, ls: 1.4 });
-  s += snowflake(1078, 54, 34, FLAME, 1.8);
-  s += `<path d="M840 200 C 880 170 920 170 960 200 S 1040 230 1080 200 S 1160 170 1176 190" fill="none" stroke="${FLAME}" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round"/>`;
-  write("contact", svg(w, h, b.defs, s, `Contact — ${C.contactHead} ${C.email}, ${C.location}.`));
+  s += kicker(6, "inference", 72, 60);
+  s += headline(C.contactHead, 72, 112, 44);
+  s += `<rect x="72" y="138" width="${w - 144}" height="118" fill="${PANEL}" stroke="${LINE2}"/>`;
+  s += T(">>>", F.m700, 14, 92, 170, { fill: SIGNAL }) + T(`model.predict("${C.contactSub}")`, F.m400, 13.5, 130, 170, { fill: TEXT2 });
+  s += `<path d="M92 201 h18 M104 195 l6 6 l-6 6" fill="none" stroke="${GREEN}" stroke-width="2"/>` + T(C.email, F.m700, 20, 130, 207, { fill: SIGNAL });
+  s += T(`# ${C.location}`, F.m400, 12.5, 130, 236, { fill: MUTE });
+  write("contact", svg(w, h, b.defs, s, `Contact — ${C.contactHead.replace("|", " ")} ${C.email}, ${C.location}.`));
 }
 
 /* ------------------------------------------------------------------ BUTTONS */
 function buttons() {
   for (const btn of C.buttons) {
-    const tw = width(btn.label, F.s600, 17);
-    const w = Math.round(tw + 82), h = 54;
-    const s = `<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="${(h - 2) / 2}" fill="${PAPER}" stroke="${INK}" stroke-opacity="0.18" stroke-width="1.5"/>`
-      + `<circle cx="28" cy="${h / 2}" r="5" fill="${FLAME}"/>`
-      + T(btn.label, F.s600, 17, 44, h / 2 + 6, { fill: INK_D })
-      + arrow(44 + tw + 9, h / 2 - 1, FLAME).replace('stroke-width="2"', 'stroke-width="1.8"');
+    const label = btn.label.toLowerCase();
+    const tw = width(label, F.m700, 15);
+    const w = Math.round(tw + 64), h = 46;
+    const primary = btn.file === "btn_portfolio";
+    const s = primary
+      ? `<rect width="${w}" height="${h}" fill="${SIGNAL}"/>` + T(label, F.m700, 15, 20, h / 2 + 5, { fill: BG }) + arrow(20 + tw + 10, h / 2 + 5, BG)
+      : `<rect x="0.75" y="0.75" width="${w - 1.5}" height="${h - 1.5}" fill="${BG}" stroke="${LINE2}" stroke-width="1.5"/>` + T(label, F.m700, 15, 20, h / 2 + 5, { fill: TEXT }) + arrow(20 + tw + 10, h / 2 + 5, SIGNAL);
     write(btn.file, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(btn.label)}">${s}</svg>`);
   }
 }
 
 await hero();
 about();
-sectionHead("work_head", "02", "SELECTED WORK", C.workHead, C.workSub);
+sectionHead("work_head", 3, "experiment tracker", C.workHead, C.workSub);
 C.projects.forEach(card);
 more();
 stack();
